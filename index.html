@@ -17,6 +17,7 @@
             <input type="number" id="nIdentificacion" placeholder="Cedula">
             <input type="text" id="correo" placeholder="Correo">
         </div>
+        <div id="mensajeError"></div>
          <h3>Datos del partido</h3>
         <div class="Tiket">
             <select id="partidos">
@@ -29,6 +30,7 @@
                 <option value="alemania vs curazao">Alemania vs Curazao</option>
 
             </select>
+
             <div id="info-partidos"></div>
         
         <div>        
@@ -46,8 +48,8 @@
             </div>
 
             <div id="buttons">
-                <button onclick="guardar()">agregar al carrito</button>
-                <button onclick="comprar()">comprar</button>
+                <button type="button"  onclick="guardar()">agregar al carrito</button>
+                <button type="button" onclick="comprar()">comprar</button>
             </div>  
         </div>  
     </form>

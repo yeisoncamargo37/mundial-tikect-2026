@@ -101,3 +101,9 @@ div {
     margin-bottom: 0.5rem;
 
 }
+#mensajeError {
+    color: red;
+    font-size: 14px;
+    margin-top: 10px;
+    font-weight: bold;
+}

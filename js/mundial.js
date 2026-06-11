@@ -1,5 +1,6 @@
 let carrito =[]
 
+// Lista de partidos disponibles
 const eventcalendar = [
     {partido: "Colombia vs Portugal", estadio: "Mercedes-Benz stadium", fecha: "14/06/2026", hora: "18:00"},
     {partido: "Brasil vs Marruecos", estadio: "Hard rock stadium", fecha: "15/06/2026", hora: "18:00"},
@@ -11,8 +12,9 @@ const eventcalendar = [
 ]
 
 const select = document.getElementById("partidos")
-const info = document.getElementById("info-partidos")
+const info = document.getElementById("info-partidos") 
 
+// Escuchamos cuando el usuario cambia el partido seleccionado 
 select.addEventListener('change', () => {
     const selection = select.value 
 
@@ -36,6 +38,11 @@ select.addEventListener('change', () => {
 
 // FUNCIÓN GUARDAR
 function guardar(){
+
+      if (!validar()) {
+        return; // Si hay errores, detiene la ejecución
+    }
+
     const nombre = document.querySelector("#nombre").value 
     const nIdentificacion = Number(document.querySelector("#nIdentificacion").value)
     const correo = document.querySelector("#correo").value 
@@ -44,7 +51,7 @@ function guardar(){
     const entradas = Number(document.querySelector("#entradas").value)
 
     const partidoEncontrado = eventcalendar.find(
-        evento => evento.partido.toLowerCase() === seleccion
+        evento => evento.partido.toLowerCase() === partido
     )
 
 
@@ -64,30 +71,45 @@ function guardar(){
    carrito.push(tiquete)
    localStorage.setItem("carrito", JSON.stringify(carrito))
    mostrarcarrito()
-   document.getElementById("formulario").reset()
+   document.getElementById("formulario").reset();
+   document.getElementById("mensajeError").textContent = "";
+   
 
 }
-/*
-function validar(){
- if(nombre ===""){
-        alert('el nombre es obligatorio')
-        return false
+// Verifica que todos los campos obligatorios tengan datos correctos
+function validar() {
+    const nombre = document.querySelector("#nombre").value.trim();
+    const nIdentificacion = document.querySelector("#nIdentificacion").value.trim();
+    const correo = document.querySelector("#correo").value.trim();
+    const entradas = Number(document.querySelector("#entradas").value);
+
+    const mensajeError = document.querySelector("#mensajeError");
+
+    mensajeError.textContent = ""; // Limpia errores anteriores
+
+    if (nombre === "") {
+        mensajeError.textContent = "El nombre es obligatorio";
+        return false;
     }
 
-     if(nIdentificacion ===0){
-        alert('el numero cedula es obligatorio')
-        return false
+    if (nIdentificacion === "" || Number(nIdentificacion) === 0) {
+        mensajeError.textContent = "El número de cédula es obligatorio";
+        return false;
     }
-    
-     if(correo ===""){
-        alert('el correo es obligatorio')
-        return false
+
+    if (correo === "") {
+        mensajeError.textContent = "El correo es obligatorio";
+        return false;
     }
-    if(entradas === 0){
-        alert('el numero es obligatorio')
-        return false
+
+    if (entradas === 0) {
+        mensajeError.textContent = "El número de entradas es obligatorio";
+        return false;
     }
-}*/
+
+    return true;
+}
+
 
 // FUNCIÓN MOSTRARCARRITO
 function mostrarcarrito(){
